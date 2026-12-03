@@ -1,0 +1,15 @@
+[Unit]
+Description=Site data feeds (comparison, uptime, supply, velocity)
+[Service]
+Type=oneshot
+User=monitor
+SupplementaryGroups=sitedata
+ExecStart=/usr/bin/python3 /opt/acrux-monitor/site_monitor.py
+TimeoutStartSec=180
+ProtectSystem=strict
+ReadWritePaths=/opt/acrux-monitor /opt/acrux-site/data
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+StandardOutput=append:/opt/acrux-monitor/site.log
+StandardError=append:/opt/acrux-monitor/site.log

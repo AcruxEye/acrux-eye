@@ -1,0 +1,16 @@
+[Unit]
+Description=Live slot race feed (Acrux vs Solana)
+After=network-online.target
+[Service]
+User=monitor
+SupplementaryGroups=sitedata
+ExecStart=/usr/bin/python3 /opt/acrux-monitor/race.py
+Restart=always
+RestartSec=10
+ProtectSystem=strict
+ReadWritePaths=/opt/acrux-site/data
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+[Install]
+WantedBy=multi-user.target

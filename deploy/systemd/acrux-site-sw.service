@@ -1,0 +1,15 @@
+[Unit]
+Description=Site sandwich feeds (saved counter, leaderboard)
+[Service]
+Type=oneshot
+User=replay
+SupplementaryGroups=sitedata
+ExecStart=/usr/bin/python3 /opt/replay/checker/site_sandwich.py
+TimeoutStartSec=180
+ProtectSystem=strict
+ReadWritePaths=/opt/acrux-site/data /opt/replay/net
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+StandardOutput=append:/opt/replay/net/site.log
+StandardError=append:/opt/replay/net/site.log

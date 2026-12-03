@@ -1,0 +1,8 @@
+.env
+*.env
+*.db
+*.db-*
+*.log
+__pycache__/
+state.json
+tokens.json

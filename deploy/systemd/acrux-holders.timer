@@ -1,0 +1,7 @@
+[Unit]
+Description=ACRUX top holders every 10 minutes
+[Timer]
+OnCalendar=*:03/10
+Persistent=true
+[Install]
+WantedBy=timers.target

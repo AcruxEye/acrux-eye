@@ -1,0 +1,15 @@
+[Unit]
+Description=Chain block-time comparison collector
+[Service]
+Type=oneshot
+User=monitor
+WorkingDirectory=/opt/acrux-monitor
+ExecStart=/usr/bin/python3 /opt/acrux-monitor/chains.py
+TimeoutStartSec=300
+ProtectSystem=strict
+ReadWritePaths=/opt/acrux-monitor
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+StandardOutput=append:/opt/acrux-monitor/chains.log
+StandardError=append:/opt/acrux-monitor/chains.log

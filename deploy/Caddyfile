@@ -1,0 +1,31 @@
+www.acruxeye.com {
+	redir https://acruxeye.com{uri} permanent
+}
+
+acruxeye.com {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		X-Frame-Options "DENY"
+		Permissions-Policy "geolocation=(), microphone=(), camera=()"
+		Content-Security-Policy "default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
+		-Server
+	}
+	@data path /data/summary.json /data/race.json /data/history.json /data/usage.json /data/og.png /data/reports/*.json
+	handle @data {
+		root * /opt/acrux-site
+		header Cache-Control "public, max-age=30"
+		file_server
+	}
+	handle /data/* {
+		respond 404
+	}
+	handle {
+		root * /opt/acrux-site/www
+		header /app.js Cache-Control "public, max-age=300"
+		header / Cache-Control "public, max-age=300"
+		file_server
+	}
+}

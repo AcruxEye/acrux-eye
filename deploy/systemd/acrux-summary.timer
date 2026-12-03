@@ -1,0 +1,7 @@
+[Unit]
+Description=Front-page summary every minute
+[Timer]
+OnCalendar=*:*:45
+AccuracySec=5s
+[Install]
+WantedBy=timers.target

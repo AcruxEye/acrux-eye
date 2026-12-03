@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily reports: Acrux Eye</title>
+<meta name="description" content="An independent, live check of the Acrux blockchain: our own replay of every block, the ACRUX token, bridge and staking read on chain, and sandwich attacks measured on Solana and Ethereum.">
+<meta property="og:title" content="Acrux Eye: Acrux, checked independently">
+<meta property="og:description" content="Live, independent checks of Acrux: chain replay, speed, sandwich attacks, token, burns, holders and staking.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://acruxeye.com/">
+<meta property="og:image" content="https://acruxeye.com/data/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Acrux Eye status: how many of our checks on the Acrux chain hold right now, with blocks replayed, block time and ACRUX staked.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@AcruxEye">
+<meta name="twitter:title" content="Acrux Eye: Acrux, checked independently">
+<meta name="twitter:description" content="Live, independent checks of Acrux: chain replay, speed, sandwich attacks, token, burns, holders and staking.">
+<meta name="twitter:image" content="https://acruxeye.com/data/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ccircle cx='13' cy='4' r='2.6' fill='%230F1B2D'/%3E%3Ccircle cx='13' cy='22' r='3.2' fill='%230F1B2D'/%3E%3Ccircle cx='4.5' cy='12' r='2.2' fill='%230F1B2D'/%3E%3Ccircle cx='21' cy='11' r='2.2' fill='%230F1B2D'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F4F6F9;color:#0F1B2D;font-family:'Public Sans',system-ui,sans-serif;-webkit-text-size-adjust:100%}
+a{color:#1E4FA8}a:hover{color:#123579}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #1E4FA8;outline-offset:2px}
+.num{font-variant-numeric:tabular-nums lining-nums}
+.wrap{max-width:1120px;margin:0 auto;padding-left:32px;padding-right:32px}
+.sec{padding-top:64px}
+h2{margin:0;font-size:32px;font-weight:800;letter-spacing:-.02em}
+h3{margin:32px 0 12px;font-size:18px;font-weight:700}
+.lead{margin:8px 0 0;font-size:16px;line-height:1.55;color:#44546A;max-width:700px}
+.note{margin:12px 0 0;font-size:14px;line-height:1.55;color:#44546A;max-width:820px}
+.st{display:inline-flex;align-items:center;gap:5px;padding:4px 8px 4px 6px;border:1.5px solid currentColor;border-radius:4px;font-size:11px;font-weight:800;letter-spacing:.07em;line-height:1;white-space:nowrap}
+.st svg{flex:none}
+.ok{color:#0B5E45;background:#E2F2EA}.wait{color:#7A4A00;background:#FDF0D9}.bad{color:#A3261B;background:#FBE7E4}.off{color:#44546A;background:#EBEFF4}.meas{color:#1E4FA8;background:#E6EEFB}
+.okd{color:#7EE0B5;background:#123A2E}.waitd{color:#F5C76B;background:#3A2C10}.badd{color:#F49A90;background:#3D1814}
+.find{display:flex;gap:16px;align-items:center;padding:16px 18px;border-radius:8px;background:#FFF;border:1px solid #D5DDE6;margin:20px 0 24px}
+.find b{font-size:19px;font-weight:700;line-height:1.35}
+.panel{background:#FFF;border:1px solid #D5DDE6;border-radius:10px;overflow:hidden}
+.pad{padding:20px 22px}
+.row{display:grid;align-items:center;gap:16px;padding:12px 18px;border-top:1px solid #E3E8EE;font-size:14px}
+.row:first-child{border-top:0}
+.head{font-size:13px;font-weight:600;color:#44546A}
+.sub{font-size:13px;color:#44546A}
+.r{text-align:right}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.big{font-size:40px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.ttl{font-size:15px;font-weight:700}
+.sm-only{display:none}
+.day{display:flex;flex-direction:column;align-items:center;gap:6px;width:64px;padding:8px 0;border-radius:8px;text-decoration:none;color:#0F1B2D;font-size:12px;font-weight:600}
+.day:hover{background:#EEF1F5}.sq{width:28px;height:28px;border-radius:6px}.sq.ok{background:#0B8A62}.sq.wait{background:#D89A1E}.sq.bad{background:#C2372A}.sq.live{background:repeating-linear-gradient(45deg,#0B8A62 0 4px,#5FBF9A 4px 8px)}
+.navlink{color:#0F1B2D;text-decoration:none}
+@media (max-width:760px){
+.wrap{padding-left:16px;padding-right:16px}.sec{padding-top:44px}h2{font-size:24px}
+.hero-h{font-size:38px !important}.g2,.g3{grid-template-columns:minmax(0,1fr)}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hide-sm{display:none !important}.sm-only{display:block}.stack{grid-template-columns:minmax(0,1fr) !important;gap:8px}
+.find{flex-direction:column;align-items:flex-start;gap:10px}.find b{font-size:17px}.big{font-size:30px}.pad{padding:16px}.row{padding:12px 14px;gap:10px}
+.topnav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap !important;white-space:nowrap;padding-bottom:4px}
+}
+[data-t=chain]{grid-template-columns:minmax(0,.9fr) .7fr 1.4fr .8fr}[data-t=sw]{grid-template-columns:.8fr .9fr 1.4fr .8fr .8fr}
+[data-t=stg]{grid-template-columns:minmax(0,1.4fr) 1fr 1fr .7fr}[data-t=val]{grid-template-columns:minmax(0,1fr) .9fr .6fr 1fr .6fr}
+[data-t=all]{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 110px}[data-t=buy]{grid-template-columns:52px minmax(0,1fr) minmax(0,1.3fr) 64px}
+[data-t=hold]{grid-template-columns:28px minmax(0,1.6fr) minmax(0,1fr) 60px}[data-t=ot]{grid-template-columns:.8fr 1fr 1fr 1fr}[data-t=use]{grid-template-columns:.9fr 1fr 1fr .9fr}
+.wide-l{grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr)}.wide-r{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+@media (max-width:760px){.wide-l,.wide-r{grid-template-columns:minmax(0,1fr)}[data-t=chain]{grid-template-columns:minmax(0,1fr) auto}
+[data-t=sw]{grid-template-columns:.7fr 1fr .8fr .9fr}[data-t=stg]{grid-template-columns:minmax(0,1.3fr) 1fr .8fr}
+[data-t=val]{grid-template-columns:minmax(0,1fr) .8fr .5fr .8fr .6fr;font-size:13px}[data-t=all]{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 64px}
+[data-t=buy]{grid-template-columns:44px minmax(0,1fr) minmax(0,1.2fr) 58px;font-size:13px}[data-t=hold]{grid-template-columns:22px minmax(0,1fr) 52px}[data-t=ot],[data-t=use]{font-size:13px}.stack .r{text-align:left}}
+@media (prefers-reduced-motion:reduce){.blk{transition:none !important}}
+</style>
+</head>
+<body>
+<header style="background:#FFF;border-bottom:1px solid #D5DDE6">
+<div class="wrap" style="padding-top:12px;padding-bottom:12px;display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap">
+<a href="/" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#0F1B2D;flex:1 0 auto">
+<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="4" r="2.6" fill="#0F1B2D"></circle><circle cx="13" cy="22" r="3.2" fill="#0F1B2D"></circle><circle cx="4.5" cy="12" r="2.2" fill="#0F1B2D"></circle><circle cx="21" cy="11" r="2.2" fill="#0F1B2D"></circle><circle cx="17" cy="16" r="1.3" fill="#0F1B2D"></circle></svg>
+<span style="font-weight:800;font-size:19px;letter-spacing:-.01em">Acrux Eye</span></a>
+<a href="/" style="font-size:14px;font-weight:600">Back to the live checks</a>
+</div>
+</header>
+<main class="wrap" style="padding-bottom:64px">
+<section class="sec">
+<h1 style="margin:0;font-size:40px;font-weight:800;letter-spacing:-.02em">Daily reports</h1>
+<p class="lead">Every 10 minutes we save the state of each check on the front page. When a UTC day ends, that day's report is written once and never changed. Each report includes the SHA-256 fingerprint of the report before it, so the reports form a chain: changing an old one would break every fingerprint after it.</p>
+<p class="note" id="repo"></p>
+</section>
+<section class="sec" style="padding-top:28px">
+<div class="panel" id="days"><div class="row sub">Loading…</div></div>
+</section>
+<section class="sec" id="detail" style="padding-top:28px"></section>
+</main>
+<footer style="background:#0F1B2D;color:#A9B6C6;font-size:13px">
+<div class="wrap" style="padding-top:20px;padding-bottom:20px">Acrux Eye is an independent site, not affiliated with or run by Acrux. The operator holds ACRUX. Not investment advice.</div>
+</footer>
+<script src="/report.js?v=20261203e" defer></script>
+</body>
+</html>

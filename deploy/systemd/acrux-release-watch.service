@@ -1,0 +1,18 @@
+[Unit]
+Description=Acrux release watcher: verify, build from source, test live, switch the verifier
+[Service]
+Type=oneshot
+User=replay
+SupplementaryGroups=sitedata
+ExecStart=/usr/bin/python3 /opt/replay/checker/release_watch.py
+TimeoutStartSec=4h
+Nice=10
+CPUQuota=150%
+MemoryMax=3G
+ProtectSystem=strict
+ReadWritePaths=/opt/replay/verifier /opt/replay/.cargo /opt/replay/.rustup /opt/acrux-site/data
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+StandardOutput=append:/opt/replay/verifier/service.log
+StandardError=append:/opt/replay/verifier/service.log

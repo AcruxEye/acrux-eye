@@ -1,0 +1,7 @@
+[Unit]
+Description=Site sandwich feeds hourly after the sampler
+[Timer]
+OnCalendar=*:20
+Persistent=true
+[Install]
+WantedBy=timers.target

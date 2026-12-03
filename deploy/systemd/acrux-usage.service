@@ -1,0 +1,15 @@
+[Unit]
+Description=Acrux use by day (outside transactions, bridged ACRUX, outside validators)
+[Service]
+Type=oneshot
+User=monitor
+SupplementaryGroups=sitedata
+ExecStart=/usr/bin/python3 /opt/acrux-monitor/usage_feed.py
+TimeoutStartSec=2min
+ProtectSystem=strict
+ReadWritePaths=/opt/acrux-site/data
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+StandardOutput=append:/opt/acrux-monitor/usage.log
+StandardError=append:/opt/acrux-monitor/usage.log

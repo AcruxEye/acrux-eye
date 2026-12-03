@@ -1,0 +1,23 @@
+[Unit]
+Description=Continuous Solana sandwich sampler (one block every ~10 s)
+After=network-online.target
+[Service]
+Restart=always
+RestartSec=30
+Type=simple
+User=replay
+Group=replay
+WorkingDirectory=/opt/replay
+Environment=EVERY=10 PACE=1.0
+ExecStart=/usr/bin/python3 /opt/replay/checker/sample_net.py --continuous
+StandardOutput=append:/opt/replay/net/sample.log
+StandardError=append:/opt/replay/net/sample.log
+Nice=10
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/opt/replay/net
+PrivateTmp=yes
+PrivateDevices=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,23 @@
+[Unit]
+Description=Ethereum and BNB Chain sandwich sampler
+After=network-online.target
+[Service]
+Restart=always
+RestartSec=30
+Type=simple
+User=replay
+Group=replay
+WorkingDirectory=/opt/replay
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 /opt/replay/checker/evm_sandwich.py
+StandardOutput=append:/opt/replay/net/evm.log
+StandardError=append:/opt/replay/net/evm.log
+Nice=10
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/opt/replay/net
+PrivateTmp=yes
+PrivateDevices=yes
+
+[Install]
+WantedBy=multi-user.target

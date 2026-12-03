@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acrux Eye: Acrux, checked independently</title>
+<meta name="description" content="An independent, live check of the Acrux blockchain: our own replay of every block, the ACRUX token, bridge and staking read on chain, and sandwich attacks measured on Solana and Ethereum.">
+<meta property="og:title" content="Acrux Eye: Acrux, checked independently">
+<meta property="og:description" content="Live, independent checks of Acrux: chain replay, speed, sandwich attacks, token, burns, holders and staking.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://acruxeye.com/">
+<meta property="og:image" content="https://acruxeye.com/data/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Acrux Eye status: how many of our checks on the Acrux chain hold right now, with blocks replayed, block time and ACRUX staked.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@AcruxEye">
+<meta name="twitter:title" content="Acrux Eye: Acrux, checked independently">
+<meta name="twitter:description" content="Live, independent checks of Acrux: chain replay, speed, sandwich attacks, token, burns, holders and staking.">
+<meta name="twitter:image" content="https://acruxeye.com/data/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ccircle cx='13' cy='4' r='2.6' fill='%230F1B2D'/%3E%3Ccircle cx='13' cy='22' r='3.2' fill='%230F1B2D'/%3E%3Ccircle cx='4.5' cy='12' r='2.2' fill='%230F1B2D'/%3E%3Ccircle cx='21' cy='11' r='2.2' fill='%230F1B2D'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F4F6F9;color:#0F1B2D;font-family:'Public Sans',system-ui,sans-serif;-webkit-text-size-adjust:100%}
+a{color:#1E4FA8}a:hover{color:#123579}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #1E4FA8;outline-offset:2px}
+.num{font-variant-numeric:tabular-nums lining-nums}
+.wrap{max-width:1120px;margin:0 auto;padding-left:32px;padding-right:32px}
+.sec{padding-top:64px}
+h2{margin:0;font-size:32px;font-weight:800;letter-spacing:-.02em}
+h3{margin:32px 0 12px;font-size:18px;font-weight:700}
+.lead{margin:8px 0 0;font-size:16px;line-height:1.55;color:#44546A;max-width:700px}
+.note{margin:12px 0 0;font-size:14px;line-height:1.55;color:#44546A;max-width:820px}
+.st{display:inline-flex;align-items:center;gap:5px;padding:4px 8px 4px 6px;border:1.5px solid currentColor;border-radius:4px;font-size:11px;font-weight:800;letter-spacing:.07em;line-height:1;white-space:nowrap}
+.st svg{flex:none}
+.ok{color:#0B5E45;background:#E2F2EA}.wait{color:#7A4A00;background:#FDF0D9}.bad{color:#A3261B;background:#FBE7E4}.off{color:#44546A;background:#EBEFF4}.meas{color:#1E4FA8;background:#E6EEFB}
+.okd{color:#7EE0B5;background:#123A2E}.waitd{color:#F5C76B;background:#3A2C10}.badd{color:#F49A90;background:#3D1814}
+.find{display:flex;gap:16px;align-items:center;padding:16px 18px;border-radius:8px;background:#FFF;border:1px solid #D5DDE6;margin:20px 0 24px}
+.find b{font-size:19px;font-weight:700;line-height:1.35}
+.panel{background:#FFF;border:1px solid #D5DDE6;border-radius:10px;overflow:hidden}
+.pad{padding:20px 22px}
+.row{display:grid;align-items:center;gap:16px;padding:12px 18px;border-top:1px solid #E3E8EE;font-size:14px}
+.row:first-child{border-top:0}
+.head{font-size:13px;font-weight:600;color:#44546A}
+.sub{font-size:13px;color:#44546A}
+.r{text-align:right}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.big{font-size:40px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.ttl{font-size:15px;font-weight:700}
+.sm-only{display:none}
+.day{display:flex;flex-direction:column;align-items:center;gap:6px;width:64px;padding:8px 0;border-radius:8px;text-decoration:none;color:#0F1B2D;font-size:12px;font-weight:600}
+.day:hover{background:#EEF1F5}.sq{width:28px;height:28px;border-radius:6px}.sq.ok{background:#0B8A62}.sq.wait{background:#D89A1E}.sq.bad{background:#C2372A}.sq.live{background:repeating-linear-gradient(45deg,#0B8A62 0 4px,#5FBF9A 4px 8px)}
+.navlink{color:#0F1B2D;text-decoration:none}
+@media (max-width:760px){
+.wrap{padding-left:16px;padding-right:16px}.sec{padding-top:44px}h2{font-size:24px}
+.hero-h{font-size:38px !important}.g2,.g3{grid-template-columns:minmax(0,1fr)}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hide-sm{display:none !important}.sm-only{display:block}.stack{grid-template-columns:minmax(0,1fr) !important;gap:8px}
+.find{flex-direction:column;align-items:flex-start;gap:10px}.find b{font-size:17px}.big{font-size:30px}.pad{padding:16px}.row{padding:12px 14px;gap:10px}
+.topnav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap !important;white-space:nowrap;padding-bottom:4px}
+}
+[data-t=chain]{grid-template-columns:minmax(0,.9fr) .7fr 1.4fr .8fr}[data-t=sw]{grid-template-columns:.8fr .9fr 1.4fr .8fr .8fr}
+[data-t=stg]{grid-template-columns:minmax(0,1.4fr) 1fr 1fr .7fr}[data-t=val]{grid-template-columns:minmax(0,1fr) .9fr .6fr 1fr .6fr}
+[data-t=all]{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 110px}[data-t=buy]{grid-template-columns:52px minmax(0,1fr) minmax(0,1.3fr) 64px}
+[data-t=hold]{grid-template-columns:28px minmax(0,1.6fr) minmax(0,1fr) 60px}[data-t=ot]{grid-template-columns:.8fr 1fr 1fr 1fr}[data-t=use]{grid-template-columns:.9fr 1fr 1fr .9fr}
+.wide-l{grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr)}.wide-r{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+@media (max-width:760px){.wide-l,.wide-r{grid-template-columns:minmax(0,1fr)}[data-t=chain]{grid-template-columns:minmax(0,1fr) auto}
+[data-t=sw]{grid-template-columns:.7fr 1fr .8fr .9fr}[data-t=stg]{grid-template-columns:minmax(0,1.3fr) 1fr .8fr}
+[data-t=val]{grid-template-columns:minmax(0,1fr) .8fr .5fr .8fr .6fr;font-size:13px}[data-t=all]{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 64px}
+[data-t=buy]{grid-template-columns:44px minmax(0,1fr) minmax(0,1.2fr) 58px;font-size:13px}[data-t=hold]{grid-template-columns:22px minmax(0,1fr) 52px}[data-t=ot],[data-t=use]{font-size:13px}.stack .r{text-align:left}}
+@media (prefers-reduced-motion:reduce){.blk{transition:none !important}}
+</style>
+</head>
+<body>
+<div id="app"><p style="font-family:system-ui,sans-serif;padding:40px;text-align:center;color:#44546A">Loading live data…</p></div>
+<template id="page">
+<header style="background:#FFF;border-bottom:1px solid #D5DDE6">
+<div class="wrap" style="padding-top:12px;padding-bottom:12px;display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap">
+<a href="#top" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#0F1B2D;flex:1 0 auto">
+<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="4" r="2.6" fill="#0F1B2D"></circle><circle cx="13" cy="22" r="3.2" fill="#0F1B2D"></circle><circle cx="4.5" cy="12" r="2.2" fill="#0F1B2D"></circle><circle cx="21" cy="11" r="2.2" fill="#0F1B2D"></circle><circle cx="17" cy="16" r="1.3" fill="#0F1B2D"></circle></svg>
+<span style="font-weight:800;font-size:19px;letter-spacing:-.01em">Acrux Eye</span>
+<span class="hide-sm" style="font-size:12px;font-weight:600;color:#44546A;border:1px solid #C9D3DE;border-radius:999px;padding:3px 9px">Independent</span>
+</a>
+<nav class="topnav" style="display:flex;gap:18px;flex-wrap:wrap;font-size:14px;font-weight:600">
+<a class="navlink" href="#checks">Checks</a><a class="navlink" href="#record">Record</a><a class="navlink" href="#speed">Speed</a><a class="navlink" href="#sandwiches">Sandwiches</a><a class="navlink" href="#token">Token</a><a class="navlink" href="#staking">Staking</a><a class="navlink" href="#use">Use</a><a class="navlink" href="#limits">Limits</a><a class="navlink" href="#links">Links</a><a class="navlink" href="#about">Who runs this</a>
+</nav>
+<a href="#checks" class="num {{chipCls}}" style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;border-radius:999px;padding:7px 12px;text-decoration:none"><span style="width:8px;height:8px;border-radius:50%;background:currentColor"></span>{{chipText}}</a>
+</div>
+</header>
+<main id="top">
+<section style="background:#0F1B2D;color:#FFF">
+<div class="wrap" style="padding-top:52px;padding-bottom:44px">
+<p class="num" style="margin:0 0 14px;font-size:14px;color:#A9B6C6">{{reportTime}}</p>
+<h1 class="hero-h" style="margin:0;font-size:60px;line-height:1.04;font-weight:800;letter-spacing:-.025em;max-width:860px">{{headline}}</h1>
+<p style="margin:18px 0 0;font-size:18px;line-height:1.55;color:#C5D0DC;max-width:660px">{{heroLead}}</p>
+<div class="g4" style="gap:10px;margin-top:34px">
+<sc-for list="{{checks}}" as="c" hint-placeholder-count="8">
+<a href="#checks" style="display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:8px;background:#15263D;border:1px solid #2A3F5A;text-decoration:none;color:#E6ECF3">
+<span class="st {{c.dcls}}" style="align-self:flex-start"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="{{c.icon}}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{c.label}}</span>
+<span style="font-size:14px;font-weight:600;line-height:1.3">{{c.short}}</span>
+</a>
+</sc-for>
+</div>
+<div class="g4" style="gap:0 12px;margin-top:34px;border-top:1px solid #2A3F5A">
+<div style="padding-top:20px"><div class="num" id="replayed" style="font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1">–</div><div style="font-size:14px;font-weight:600;margin-top:8px">Acrux blocks replayed by us</div><div class="num" style="font-size:13px;color:#A9B6C6;margin-top:3px">{{sinceText}}</div></div>
+<div style="padding-top:20px"><div class="num" style="font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1;color:{{mismatchColor}}">{{mismatches}}</div><div style="font-size:14px;font-weight:600;margin-top:8px">results that differ</div><div style="font-size:13px;color:#A9B6C6;margin-top:3px">from the network</div></div>
+<div style="padding-top:20px"><div class="num" style="font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1">{{acruxMs}} ms</div><div style="font-size:14px;font-weight:600;margin-top:8px">per Acrux block</div><div class="num" style="font-size:13px;color:#A9B6C6;margin-top:3px">Solana: {{solMs}} ms</div></div>
+<div style="padding-top:20px"><div class="num" style="font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1">{{stakeTotal}}</div><div style="font-size:14px;font-weight:600;margin-top:8px">ACRUX staked</div><div class="num" style="font-size:13px;color:#A9B6C6;margin-top:3px">{{stakeGenesisLine}}</div></div>
+</div>
+</div>
+</section>
+
+<section id="checks" class="wrap sec">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px 24px;flex-wrap:wrap">
+<div><h2>What we check</h2><p class="lead">Each line is tested by our own server, not taken from the Acrux team, and refreshed every minute.</p></div>
+<div style="display:flex;gap:8px 14px;flex-wrap:wrap;font-size:13px;color:#44546A">
+<span style="display:flex;align-items:center;gap:6px"><span class="st ok">VERIFIED</span>holds now</span>
+<span style="display:flex;align-items:center;gap:6px"><span class="st wait">CHECKING</span>result coming</span>
+<span style="display:flex;align-items:center;gap:6px"><span class="st bad">PROBLEM</span>our result differs</span>
+</div>
+</div>
+<div class="panel" style="margin-top:24px">
+<sc-for list="{{checks}}" as="c" hint-placeholder-count="8">
+<div class="row stack" style="grid-template-columns:120px minmax(0,1fr) 150px;padding:18px">
+<span><span class="st {{c.cls}}"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="{{c.icon}}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{c.label}}</span></span>
+<div><div style="font-size:17px;font-weight:700;line-height:1.3">{{c.title}}</div><div class="num" style="font-size:15px;line-height:1.5;color:#44546A;margin-top:4px;max-width:660px">{{c.detail}}</div></div>
+<a href="{{c.url}}" class="r" style="font-size:14px;font-weight:600">{{c.evidence}}</a>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section id="record" class="wrap sec">
+<h2>Daily record</h2>
+<p class="lead">Every 10 minutes we save the state of each check. When a UTC day ends, that day's report is saved once and never changed. Each report carries the fingerprint (SHA-256) of the one before it{{repoSentence}}</p>
+<div class="find"><span class="st {{record.cls}}"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="{{record.icon}}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{record.label}}</span><b class="num">{{recordFinding}}</b></div>
+<div class="panel pad" style="display:flex;gap:4px;flex-wrap:wrap;align-items:flex-start">
+<sc-for list="{{recDays}}" as="d" hint-placeholder-count="3"><a class="day num" href="/report.html#{{d.day}}" aria-label="{{d.aria}}"><span class="sq {{d.cls}}"></span><span>{{d.label}}</span><span class="sub" style="font-size:11px">{{d.note}}</span></a></sc-for>
+<a href="/report.html" style="align-self:center;margin-left:auto;font-weight:600;font-size:14px">Open the daily reports</a>
+</div>
+</section>
+
+<section id="speed" class="wrap sec">
+<h2>Speed</h2>
+<div class="find"><span class="st {{speed.cls}}"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="{{speed.icon}}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{speed.label}}</span><b>A new Acrux block every {{acruxMs}} ms, about {{ratioWord}} for each Solana block.</b></div>
+<div class="g2 wide-l">
+<div style="background:#0F1B2D;border-radius:10px;padding:22px;color:#FFF;display:flex;flex-direction:column;justify-content:center">
+<div id="lanes"></div>
+<div style="font-size:13px;color:#A9B6C6">Blocks made in the same 2 seconds, replayed at real speed. Measured by us from outside, every minute.</div>
+</div>
+<div class="panel">
+<div class="row head" data-t="chain"><span>Chain</span><span>Block every</span><span class="hide-sm">Running since</span><span class="r hide-sm">Market cap</span></div>
+<sc-for list="{{chains}}" as="r" hint-placeholder-count="8">
+<div class="row num" data-t="chain" style="padding:10px 18px;background:{{r.bg}}"><span><b>{{r.name}}</b><span class="sm-only sub">{{r.age}}, cap {{r.cap}}</span></span><span>{{r.ms}}</span><span class="hide-sm" style="color:#44546A">{{r.age}}</span><span class="r hide-sm">{{r.cap}}</span></div>
+</sc-for>
+</div>
+</div>
+<p class="note">Block times measured by us every 15 minutes. Market caps from CoinGecko; ACRUX's is its DexScreener price times the supply on Solana. Acrux is new and has almost no outside users yet. <a href="#all-chains">See all 18 chains</a></p>
+</section>
+
+<section id="sandwiches" class="wrap sec">
+<h2>Sandwich attacks</h2>
+<p class="lead">This is the problem Acrux is built to stop. Measured by us the same way on two of the chains where it happens most: random recent blocks, every few seconds.</p>
+<div class="find"><span class="st meas">MEASURED</span><b class="num">{{sandwichFinding}}</b></div>
+<div class="g2">
+<sc-for list="{{byChain}}" as="s" hint-placeholder-count="2">
+<div class="panel pad">
+<div class="ttl">{{s.chain}}, last 24 hours</div>
+<div class="g2" style="gap:16px;margin-top:14px;grid-template-columns:repeat(2,minmax(0,1fr))">
+<div><div class="num big">{{s.trades}}</div><div style="font-size:14px;color:#44546A;margin-top:6px">trades sandwiched</div><div class="num sub">{{s.note}}</div></div>
+<div><div class="num big" style="color:#A3261B">{{s.lost}}</div><div style="font-size:14px;color:#44546A;margin-top:6px">{{s.lostLabel}}</div></div>
+</div>
+</div>
+</sc-for>
+</div>
+<div class="g2 wide-r" style="margin-top:20px">
+<div class="panel">
+<div class="row head" data-t="ot"><span>Chain</span><span>Last hour</span><span>24 hours</span><span>7 days</span></div>
+<sc-for list="{{overTime}}" as="r" hint-placeholder-count="2">
+<div class="row num" data-t="ot" style="align-items:start"><b>{{r.chain}}</b><span>{{r.h1}}<br><span class="sub">{{r.h1t}}</span></span><span>{{r.d1}}<br><span class="sub">{{r.d1t}}</span></span><span>{{r.d7}}<br><span class="sub">{{r.d7t}}</span></span></div>
+</sc-for>
+<div class="row sub" style="display:block">A window longer than our sampling so far shows only the part we have covered. Rare, very large attacks make much of the money lost on Ethereum, so treat its totals as a floor.</div>
+</div>
+<div class="panel pad">
+<div class="ttl">How a sandwich works</div>
+<ol style="margin:10px 0 0;padding-left:20px;font-size:15px;line-height:1.55">
+<li>The bot sees your trade coming and buys just before it.</li>
+<li>Your trade fills at a worse price.</li>
+<li>The bot sells right after and keeps the difference.</li>
+</ol>
+<p style="margin:12px 0 0;font-size:14px;line-height:1.5;color:#44546A">On Acrux, three block builders each seal their part of the block before seeing the others'. We replayed real Solana blocks with Acrux's own ordering tool: under its rules the bot's buy cannot land in front of these trades. The live Acrux chain does not yet have enough trading to test it there.</p>
+</div>
+</div>
+<h3>Newest sandwiches we found</h3>
+<div class="panel">
+<div class="row head" data-t="sw"><span>When (UTC)</span><span>Chain</span><span class="hide-sm">Where</span><span>Lost</span><span class="r">Transaction</span></div>
+<sc-for list="{{victims}}" as="v" hint-placeholder-count="8">
+<div class="row num" data-t="sw"><span>{{v.when}}</span><b>{{v.chain}}</b><span class="hide-sm">{{v.pool}}</span><span style="color:#A3261B;font-weight:700">{{v.lost}}</span><a class="r" href="{{v.link}}">{{v.explorer}}</a></div>
+</sc-for>
+</div>
+<p class="note">On Solana the amount is what the trader lost; on Ethereum it is what the bot made, so the trader lost at least that.</p>
+</section>
+
+<section id="token" class="wrap sec">
+<h2>The ACRUX token</h2>
+<p class="lead">Price and pool liquidity from DexScreener. Everything else, including the supply behind the market cap, is read straight from Solana.</p>
+<div class="find"><span class="st {{tokenFind.cls}}"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="{{tokenFind.icon}}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{tokenFind.label}}</span><b class="num">{{tokenFind.text}}</b></div>
+<div class="g4">
+<sc-for list="{{stats}}" as="t" hint-placeholder-count="4">
+<div class="panel" style="padding:18px"><div class="head">{{t.label}}</div><div class="num" style="font-size:26px;font-weight:800;letter-spacing:-.02em;margin-top:6px">{{t.value}}</div><div class="num" style="font-size:13px;color:{{t.subColor}};margin-top:4px">{{t.sub}}</div></div>
+</sc-for>
+</div>
+<div class="g3" style="margin-top:20px">
+<div class="panel pad"><div class="ttl">Gas on the Acrux chain</div><div style="font-size:14px;line-height:1.5;color:#44546A;margin-top:6px">Every fee for using Acrux is paid in ACRUX. Half of the base fee is burned.</div></div>
+<div class="panel pad"><div class="ttl">Staking</div><div style="font-size:14px;line-height:1.5;color:#44546A;margin-top:6px">Anyone can delegate ACRUX to a validator. More stake earns more turns to build blocks. There are no staking rewards. <a href="#staking">See the stake</a></div></div>
+<div class="panel pad"><div class="ttl">One token on two chains</div><div style="font-size:14px;line-height:1.5;color:#44546A;margin-top:6px">ACRUX trades on Solana and moves to Acrux through the bridge. Each ACRUX on Acrux is backed by one held on Solana.</div></div>
+</div>
+<div class="g2" style="margin-top:20px">
+<div class="panel pad">
+<div class="ttl">Why the supply keeps shrinking</div>
+<p style="margin:8px 0 0;font-size:15px;line-height:1.55">No one can create new ACRUX: the power to mint more was switched off for good, and we check that it stays off.</p>
+<p style="margin:8px 0 0;font-size:15px;line-height:1.55">Part of the fees from trades in ACRUX's main Solana pool buys ACRUX back and burns it. On the Acrux chain, half of each base fee is burned too, and the same amount is then burned on Solana.</p>
+<p style="margin:8px 0 0;font-size:15px;line-height:1.55;color:#44546A">Today almost all burning comes from trading fees, because the Acrux chain still has little traffic.</p>
+</div>
+<div class="panel">
+<div class="row" style="display:flex;justify-content:space-between;gap:12px"><span class="ttl">Latest buybacks</span><span class="sub num">{{feesLine}}</span></div>
+<sc-for list="{{buys}}" as="b" hint-placeholder-count="7">
+<div class="row num" data-t="buy" style="padding:10px 18px"><span class="sub">{{b.when}}</span><span style="font-weight:{{b.w}}">{{b.step}}</span><span>{{b.amount}}</span><a href="{{b.link}}">Solscan</a></div>
+</sc-for>
+<div class="row sub" style="display:block">Every step is checked on Solana. Times in UTC.</div>
+</div>
+</div>
+<h3>Who holds ACRUX</h3>
+<div class="panel pad">
+<div style="display:flex;height:22px;border-radius:4px;overflow:hidden">
+<sc-for list="{{kinds}}" as="k" hint-placeholder-count="5"><span style="width:{{k.w}};background:{{k.color}}"></span></sc-for>
+</div>
+<div style="display:flex;gap:8px 22px;flex-wrap:wrap;margin-top:12px;font-size:14px">
+<sc-for list="{{kinds}}" as="k" hint-placeholder-count="5"><span style="display:flex;align-items:center;gap:7px"><span style="width:10px;height:10px;border-radius:2px;background:{{k.color}}"></span>{{k.label}} <b class="num">{{k.pct}}</b></span></sc-for>
+</div>
+<p class="note">The two largest holders are not people: the team's lock and the trading pool. The ten largest ordinary wallets hold {{top10}} of the supply together.</p>
+</div>
+<div class="panel" style="margin-top:12px">
+<sc-for list="{{holders}}" as="h" hint-placeholder-count="10">
+<div class="row num" data-t="hold" style="padding:10px 18px">
+<span class="sub">{{h.rank}}</span>
+<span><a href="{{h.link}}" style="font-weight:{{h.w}}">{{h.label}}</a> <span class="sub">{{h.note}}</span></span>
+<span class="hide-sm" style="height:8px;background:#EEF1F5;border-radius:4px;overflow:hidden"><span style="display:block;height:100%;width:{{h.bar}};background:{{h.color}}"></span></span>
+<b class="r">{{h.pct}}</b>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section id="staking" class="wrap sec">
+<h2>Staking</h2>
+<p class="lead">Anyone can delegate ACRUX to a validator, now also in the browser. Stake decides how many turns each validator gets to build blocks and how much its vote on rule changes counts. There are no staking rewards: no new ACRUX is ever created, and fees go to the validators whose blocks carry them.</p>
+<div class="find"><span class="st meas">MEASURED</span><b class="num">{{stakeFinding}}</b></div>
+<div class="g4">
+<sc-for list="{{stakeStats}}" as="t" hint-placeholder-count="4">
+<div class="panel" style="padding:18px"><div class="head">{{t.label}}</div><div class="num" style="font-size:26px;font-weight:800;letter-spacing:-.02em;margin-top:6px">{{t.value}}</div><div class="num sub" style="margin-top:4px">{{t.sub}}</div></div>
+</sc-for>
+</div>
+<div class="panel" style="margin-top:20px">
+<div class="row head" data-t="stg"><span>Validators</span><span class="hide-sm">Hubs</span><span>Stake (ACRUX)</span><span class="r">Share</span></div>
+<sc-for list="{{stakeGroups}}" as="g" hint-placeholder-count="2">
+<div class="row num" data-t="stg" style="font-size:15px"><span><b>{{g.title}}</b><br><span class="sub">{{g.sub}}</span></span><span class="hide-sm">{{g.hubs}}</span><span>{{g.stake}}</span><b class="r">{{g.pct}}</b></div>
+</sc-for>
+<details id="allval" class="row" style="display:block;padding:0">
+<summary style="padding:14px 18px;cursor:pointer;font-weight:600;color:#1E4FA8;min-height:44px">Show all {{stakeCount}} validators</summary>
+<div class="row head" data-t="val"><span>Validator</span><span>Kind</span><span>Hub</span><span>Stake</span><span class="r">Share</span></div>
+<sc-for list="{{stakeRows}}" as="s" hint-placeholder-count="13">
+<div class="row num" data-t="val" style="padding:9px 18px"><span style="font-weight:{{s.w}}">{{s.who}}</span><span class="sub">{{s.kind}}</span><span>{{s.hub}}</span><span>{{s.stake}}</span><span class="r">{{s.pct}}</span></div>
+</sc-for>
+</details>
+</div>
+<p class="note">{{stakeEpoch}} Read by us from Acrux's public RPC and hub registry every 10 minutes; an epoch is about 6 hours, and a new delegation counts from the next one. Genesis validators each started with 1,000,000 ACRUX of weight, which steps down as outside stake is admitted. A rule change passes once validators holding 60% of the admitted stake sign it. {{stakeNote}} <a href="https://acrux.computer/app/stake">Stake on acrux.computer</a></p>
+</section>
+
+<section id="use" class="wrap sec">
+<h2>Real use on Acrux</h2>
+<p class="lead">How much the chain is used by people outside the Acrux team, and what we watch over time.</p>
+<div class="find"><span class="st meas">MEASURED</span><b class="num">{{useFinding}}</b></div>
+<div class="g4">
+<sc-for list="{{useStats}}" as="t" hint-placeholder-count="4">
+<div class="panel" style="padding:18px"><div class="head">{{t.label}}</div><div class="num" style="font-size:26px;font-weight:800;letter-spacing:-.02em;margin-top:6px">{{t.value}}</div><div class="num sub" style="margin-top:4px">{{t.sub}}</div></div>
+</sc-for>
+</div>
+<div class="g2" style="margin-top:20px">
+<div class="panel">
+<div class="row head" data-t="use"><span>Day (UTC)</span><span>Outside transactions</span><span>ACRUX on Acrux</span><span class="r">Outside validators</span></div>
+<sc-for list="{{useDays}}" as="d" hint-placeholder-count="7">
+<div class="row num" data-t="use" style="padding:9px 18px"><span>{{d.day}}</span><span>{{d.tx}}</span><span>{{d.bridged}}</span><span class="r">{{d.val}}</span></div>
+</sc-for>
+</div>
+<div class="panel">
+<div class="row ttl">Launch wallet (team), read hourly from Solana</div>
+<div class="row num" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">
+<sc-for list="{{teamStats}}" as="t" hint-placeholder-count="3"><div><div class="head">{{t.label}}</div><div style="font-size:20px;font-weight:800;margin-top:4px">{{t.value}}</div></div></sc-for>
+</div>
+<div class="row ttl" style="font-size:14px">Changes we noticed</div>
+<sc-for list="{{changes}}" as="c" hint-placeholder-count="2"><div class="row num" style="grid-template-columns:110px minmax(0,1fr);padding:9px 18px"><span class="sub">{{c.when}}</span><span>{{c.text}}</span></div></sc-for>
+<div class="row sub" style="display:block">{{changesNote}} <a href="https://solscan.io/account/{{teamAddress}}">See the wallet on Solscan</a></div>
+</div>
+</div>
+<p class="note">Outside transactions are counted by Acrux's own node (its getOutsideUse method), read by us every hour; we cannot count them independently yet. ACRUX on Acrux is the amount bridged over, read from Acrux and checked against the bridge vault on Solana.</p>
+</section>
+
+<section id="all-chains" class="wrap sec">
+<h2>All 18 chains we measure</h2>
+<p class="lead">Time between finished blocks, read by us from each chain's own public data every 15 minutes, fastest first.</p>
+<div class="panel" style="margin-top:20px">
+<div class="row head" data-t="all"><span>Chain</span><span>Type</span><span class="r">New block every</span></div>
+<sc-for list="{{allChains}}" as="r" hint-placeholder-count="18">
+<div class="row num" data-t="all" style="padding:9px 18px;background:{{r.bg}}"><span style="font-weight:{{r.w}}">{{r.name}}</span><span class="sub">{{r.type}}</span><span class="r">{{r.block}}</span></div>
+</sc-for>
+</div>
+</section>
+
+<section id="method" class="wrap sec">
+<h2>How we check</h2>
+<p class="lead">Everything here comes from public data. Anyone with a server can repeat it.</p>
+<div class="g3" style="margin-top:20px">
+<sc-for list="{{method}}" as="m" hint-placeholder-count="6">
+<div class="panel pad"><div class="ttl">{{m.title}}</div><div style="font-size:14px;line-height:1.55;color:#44546A;margin-top:6px">{{m.text}}</div></div>
+</sc-for>
+</div>
+</section>
+
+<section id="limits" class="wrap sec">
+<h2>What we can't check yet</h2>
+<p class="lead">The parts that public data does not cover.</p>
+<div class="panel" style="margin-top:20px">
+<sc-for list="{{limits}}" as="l" hint-placeholder-count="5">
+<div class="row stack" style="grid-template-columns:150px minmax(0,1fr);padding:16px 18px;align-items:start">
+<span><span class="st off">NOT VERIFIABLE</span></span>
+<div style="font-size:15px;line-height:1.5"><b>{{l.title}}</b> <span style="color:#44546A">{{l.text}}</span></div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section id="links" class="wrap sec">
+<h2>Check it yourself</h2>
+<p class="lead">Acrux's own pages, and the public records on Solana that our checks read.</p>
+<div class="g2" style="margin-top:20px">
+<div class="panel"><div class="row ttl">Official Acrux links</div>
+<sc-for list="{{official}}" as="o" hint-placeholder-count="9"><a class="row" href="{{o.url}}" style="display:flex;justify-content:space-between;gap:12px;text-decoration:none"><span style="font-weight:600">{{o.name}}</span><span class="sub">{{o.host}}</span></a></sc-for>
+</div>
+<div class="panel"><div class="row ttl">Public records on Solana</div>
+<sc-for list="{{onchain}}" as="o" hint-placeholder-count="6"><a class="row" href="{{o.url}}" style="display:flex;justify-content:space-between;gap:12px;text-decoration:none"><span style="font-weight:600">{{o.name}}</span><span class="sub">{{o.host}}</span></a></sc-for>
+</div>
+</div>
+</section>
+
+<section id="about" class="wrap sec" style="padding-bottom:64px">
+<div class="g2">
+<div class="panel pad">
+<h2 style="font-size:24px">Who runs this</h2>
+<p style="margin:10px 0 0;font-size:15px;line-height:1.6">Run by <a href="https://x.com/ck05203">@ck05203</a> on X. It is not made, paid for or approved by the Acrux team. We publish good and bad results the same way.</p>
+<p style="margin:10px 0 0;font-size:15px;line-height:1.6;font-weight:700">I hold ACRUX. Nothing on this site is investment advice.</p>
+</div>
+<div class="panel pad">
+<h2 style="font-size:24px">How the server works</h2>
+<p style="margin:10px 0 0;font-size:15px;line-height:1.6">Our server builds Acrux's open-source node itself and replays the live chain, reads the bridge, the lock, the buybacks, the stake and the token straight from the chain, and replays a new Solana block every few seconds. <a href="#method">Read the full method</a></p>
+</div>
+</div>
+</section>
+</main>
+<footer style="background:#0F1B2D;color:#A9B6C6;font-size:13px">
+<div class="wrap num" style="padding-top:20px;padding-bottom:20px;display:flex;justify-content:space-between;gap:10px 16px;flex-wrap:wrap"><span>Data refreshes every minute. Last update: {{updated}}</span><span>Acrux Eye is an independent site, not affiliated with or run by Acrux. The operator holds ACRUX. Not investment advice.</span></div>
+</footer>
+</template>
+<template id="lane-tpl">
+<div style="margin-bottom:16px">
+<div style="display:flex;justify-content:space-between;font-size:14px;font-weight:700"><span>{{l.name}}</span><span class="num" style="color:#A9B6C6;font-weight:500">{{l.countText}}</span></div>
+<div style="display:flex;gap:2px;height:22px;margin-top:8px">
+<sc-for list="{{l.blocks}}" as="b" hint-placeholder-count="20"><span class="blk" style="flex:{{l.grow}} 1 0;min-width:2px;border-radius:2px;background:{{l.color}};opacity:{{b.o}};transition:opacity .08s"></span></sc-for>
+</div>
+</div>
+</template>
+<script src="/app.js?v=20261203e" defer></script><!-- bump v= on every app.js change: Cloudflare tells browsers to keep app.js for 4 hours -->
+</body>
+</html>

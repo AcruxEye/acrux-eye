@@ -1,0 +1,19 @@
+[Unit]
+Description=Live Acrux chain verifier (own source build of acrux node follow)
+After=network-online.target
+[Service]
+User=replay
+SupplementaryGroups=sitedata
+WorkingDirectory=/opt/replay/acrux
+ExecStart=/usr/bin/python3 /opt/replay/checker/verify_follow.py
+Restart=always
+RestartSec=30
+ProtectSystem=strict
+ReadWritePaths=/opt/replay/acrux /opt/replay/verifier /opt/replay/net /opt/acrux-site/data
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+CPUQuota=60%
+MemoryMax=1500M
+[Install]
+WantedBy=multi-user.target

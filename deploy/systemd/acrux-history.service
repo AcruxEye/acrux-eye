@@ -1,0 +1,15 @@
+[Unit]
+Description=Acrux Eye track record: check states, hourly figures, daily reports, share card
+[Service]
+Type=oneshot
+User=replay
+SupplementaryGroups=sitedata
+ExecStart=/usr/bin/python3 /opt/replay/checker/history.py
+TimeoutStartSec=5min
+ProtectSystem=strict
+ReadWritePaths=/opt/replay/net /opt/acrux-site/data
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+StandardOutput=append:/opt/replay/net/history.log
+StandardError=append:/opt/replay/net/history.log

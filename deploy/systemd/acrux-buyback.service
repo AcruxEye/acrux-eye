@@ -1,0 +1,15 @@
+[Unit]
+Description=Verify Acrux buyback log against Solana
+[Service]
+Type=oneshot
+User=replay
+SupplementaryGroups=sitedata
+ExecStart=/usr/bin/python3 /opt/replay/checker/buyback_check.py
+TimeoutStartSec=20min
+ProtectSystem=strict
+ReadWritePaths=/opt/replay/net /opt/acrux-site/data
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+StandardOutput=append:/opt/replay/net/buyback.log
+StandardError=append:/opt/replay/net/buyback.log
