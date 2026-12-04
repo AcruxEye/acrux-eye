@@ -1,0 +1,113 @@
+{
+ "all_verified_all_day": true,
+ "checks": [
+  {
+   "checking": 0,
+   "first_problem": null,
+   "problem": 0,
+   "runs": 71,
+   "title": "The live chain runs the code Acrux published",
+   "verified": 71,
+   "worst": "verified"
+  },
+  {
+   "checking": 0,
+   "first_problem": null,
+   "problem": 0,
+   "runs": 71,
+   "title": "Every ACRUX on Acrux is backed on Solana",
+   "verified": 71,
+   "worst": "verified"
+  },
+  {
+   "checking": 0,
+   "first_problem": null,
+   "problem": 0,
+   "runs": 71,
+   "title": "The team's tokens are locked until December 2029",
+   "verified": 71,
+   "worst": "verified"
+  },
+  {
+   "checking": 0,
+   "first_problem": null,
+   "problem": 0,
+   "runs": 71,
+   "title": "ACRUX supply can only go down",
+   "verified": 71,
+   "worst": "verified"
+  },
+  {
+   "checking": 0,
+   "first_problem": null,
+   "problem": 0,
+   "runs": 71,
+   "title": "Trading fees really buy back and burn ACRUX",
+   "verified": 71,
+   "worst": "verified"
+  },
+  {
+   "checking": 0,
+   "first_problem": null,
+   "problem": 0,
+   "runs": 71,
+   "title": "Half of every gas fee is burned",
+   "verified": 71,
+   "worst": "verified"
+  },
+  {
+   "checking": 0,
+   "first_problem": null,
+   "problem": 0,
+   "runs": 71,
+   "title": "Blocks come every 57 milliseconds",
+   "verified": 71,
+   "worst": "verified"
+  },
+  {
+   "checking": 0,
+   "first_problem": null,
+   "problem": 0,
+   "runs": 71,
+   "title": "Our replay matches the record Acrux posts on Solana",
+   "verified": 71,
+   "worst": "verified"
+  }
+ ],
+ "covered_from": "12:35 UTC",
+ "covered_to": "23:53 UTC",
+ "day": "2026-12-03",
+ "figures_end": {
+  "bridged_to_acrux": 1622734.14475406,
+  "burned": 70277153.67198801,
+  "genesis_stake": 11999994.0,
+  "lock": 199004975.147992,
+  "mismatches": 0,
+  "outside_stake": 6.0,
+  "outside_validators": 1,
+  "price_usd": 5.069e-05,
+  "replay_blocks": 4097004,
+  "staked": 12000000.0,
+  "supply_solana": 929722846.328012,
+  "team_wallet": 18432129.123986
+ },
+ "figures_start": {
+  "bridged_to_acrux": 1622734.14475406,
+  "burned": 69657429.26455605,
+  "genesis_stake": 11999994.0,
+  "lock": 199004975.147992,
+  "mismatches": 0,
+  "outside_stake": 6.0,
+  "outside_validators": 1,
+  "price_usd": 6.311e-05,
+  "replay_blocks": 3394384,
+  "staked": 12000000.0,
+  "supply_solana": 930342570.735444,
+  "team_wallet": 18432129.123986
+ },
+ "outside_tx_day": 0,
+ "previous_report_sha256": null,
+ "runs": 71,
+ "source": "https://acruxeye.com",
+ "what": "Acrux Eye daily report: the state of every front-page check through the day, and key figures at the first and last hourly read."
+}
